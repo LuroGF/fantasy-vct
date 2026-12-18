@@ -10,7 +10,7 @@ if (teamIds.length === 0 || teamIds.some((id) => !/^\d+$/.test(id))) {
 async function inspectTeam(teamId) {
   const requestedUrl = `https://www.vlr.gg/team/${teamId}`;
   const response = await fetch(requestedUrl, {
-    headers: { "user-agent": "Mozilla/5.0 VFantasy VLR mapping audit" },
+    headers: { "user-agent": "Mozilla/5.0 SpikePick VLR mapping audit" },
     redirect: "follow",
   });
 

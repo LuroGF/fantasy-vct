@@ -1,5 +1,5 @@
 // Service Worker for PWA
-const CACHE_NAME = 'vct-fantasy-v1.5';
+const CACHE_NAME = 'spikepick-v1';
 const STATIC_ASSETS = [
   '/manifest.json',
   '/offline',
@@ -124,10 +124,10 @@ self.addEventListener('push', (event) => {
   try {
     data = event.data?.json() ?? {};
   } catch (e) {
-    data = { title: 'VCT Fantasy', body: event.data?.text() };
+    data = { title: 'SpikePick', body: event.data?.text() };
   }
   
-  const title = data.title || 'VCT Fantasy';
+  const title = data.title || 'SpikePick';
   const options = {
     body: data.body || 'Nueva actualización disponible',
     icon: '/icon-192.png',

@@ -16,7 +16,7 @@ export function LandingContent() {
 
       <div className="space-y-2 pt">
         <h1 className="pb-8 text-6xl font-black italic leading-none tracking-tighter text-v-white underline-offset-8 decoration-v-red decoration-4 sm:text-7xl">
-          VFantasy
+          SpikePick
         </h1>
         <p className="text-[10px] font-black uppercase tracking-[0.5em] text-v-white/50">{t("landing.createDreamTeam")}</p>
         <p className="text-[10px] font-black uppercase tracking-[0.5em] text-v-white/50">{t("landing.competeFriends")}</p>

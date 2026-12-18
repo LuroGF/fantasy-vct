@@ -10,7 +10,7 @@ if (playerNames.length === 0) {
 async function findPlayerCandidates(playerName) {
   const url = `https://www.vlr.gg/search/?q=${encodeURIComponent(playerName)}`;
   const response = await fetch(url, {
-    headers: { "user-agent": "Mozilla/5.0 VFantasy VLR mapping audit" },
+    headers: { "user-agent": "Mozilla/5.0 SpikePick VLR mapping audit" },
   });
 
   if (!response.ok) {

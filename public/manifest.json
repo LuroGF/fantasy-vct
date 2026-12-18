@@ -1,6 +1,6 @@
 {
-  "name": "VFantasy",
-  "short_name": "VFantasy",
+  "name": "SpikePick",
+  "short_name": "SpikePick",
   "description": "Compite con tus amigos en la mejor liga fantasy de Valorant",
   "start_url": "/dashboard",
   "display": "standalone",

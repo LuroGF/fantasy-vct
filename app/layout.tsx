@@ -29,10 +29,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://fantasy-vct-ten.vercel.app"),
-    title: { default: "VFantasy", template: "%s | VFantasy" },
+    title: { default: "SpikePick", template: "%s | SpikePick" },
     description: descriptions[locale],
     manifest: "/manifest.json",
-    appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "VFantasy" },
+    appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "SpikePick" },
     icons: {
       icon: [
         { url: "/icon-192.png", sizes: "192x192", type: "image/png" },

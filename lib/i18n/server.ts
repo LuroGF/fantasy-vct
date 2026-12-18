@@ -1,12 +1,13 @@
 import "server-only";
 
 import { cookies } from "next/headers";
-import { defaultLocale, isLocale, localeCookieName } from "./config";
+import { defaultLocale, isLocale, legacyLocaleCookieName, localeCookieName } from "./config";
 import { translateMessage, type MessageKey } from "./messages";
 
 export async function getServerLocale() {
   const cookieStore = await cookies();
-  const value = cookieStore.get(localeCookieName)?.value;
+  const value =
+    cookieStore.get(localeCookieName)?.value ?? cookieStore.get(legacyLocaleCookieName)?.value;
   return isLocale(value) ? value : defaultLocale;
 }
 

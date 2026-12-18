@@ -379,7 +379,7 @@ export const messages = {
     system: {
       error404: "Error 404", outOfMap: "Fuera de mapa", notFound: "La página que buscas no existe, se ha movido o ya no está disponible.", goHome: "Ir al inicio", landing: "Portada",
       offline: "Sin conexión", offlineDescription: "Parece que has perdido la conexión a internet. Algunas funciones pueden no estar disponibles.", retryConnection: "Reintentar conexión",
-      cachedHome: "Ir al inicio (caché)", offlineMode: "Protocolo VFantasy // Modo sin conexión", installApp: "Instalar VFantasy", installDescription: "Acceso rápido y mejor experiencia",
+      cachedHome: "Ir al inicio (caché)", offlineMode: "Protocolo SpikePick // Modo sin conexión", installApp: "Instalar SpikePick", installDescription: "Acceso rápido y mejor experiencia",
       install: "Instalar", close: "Cerrar", iosInstall: "Para instalar: toca el icono de Compartir y selecciona Añadir a pantalla de inicio.", supplies: "Suministros disponibles",
       claimDaily: "Reclama 500.000 € diarios", claiming: "Reclamando...", claim: "Reclamar 500.000 €", transactionDone: "Transacción completada", genericError: "Error",
       loading: "Cargando…", loadingContent: "Cargando contenido", loadingMoreSection: "Cargando la sección Más", loadingProfile: "Cargando perfil y preferencias…",
@@ -725,7 +725,7 @@ export const messages = {
     system: {
       error404: "Error 404", outOfMap: "Off the map", notFound: "The page you are looking for does not exist, has moved or is no longer available.", goHome: "Go home", landing: "Landing page",
       offline: "Offline", offlineDescription: "It looks like your internet connection was lost. Some features may be unavailable.", retryConnection: "Retry connection",
-      cachedHome: "Go home (cached)", offlineMode: "VFantasy protocol // Offline mode", installApp: "Install VFantasy", installDescription: "Faster access and a better experience",
+      cachedHome: "Go home (cached)", offlineMode: "SpikePick protocol // Offline mode", installApp: "Install SpikePick", installDescription: "Faster access and a better experience",
       install: "Install", close: "Close", iosInstall: "To install: tap the Share icon and select Add to Home Screen.", supplies: "Supplies available",
       claimDaily: "Claim €500,000 daily", claiming: "Claiming...", claim: "Claim €500,000", transactionDone: "Transaction completed", genericError: "Error",
       loading: "Loading…", loadingContent: "Loading content", loadingMoreSection: "Loading the More section", loadingProfile: "Loading profile and preferences…",
@@ -1077,7 +1077,7 @@ export const messages = {
     system: {
       error404: "Erreur 404", outOfMap: "Hors de la carte", notFound: "La page recherchée n’existe pas, a été déplacée ou n’est plus disponible.", goHome: "Accueil", landing: "Page d’accueil",
       offline: "Hors connexion", offlineDescription: "Votre connexion Internet semble interrompue. Certaines fonctions peuvent être indisponibles.", retryConnection: "Réessayer",
-      cachedHome: "Accueil (cache)", offlineMode: "Protocole VFantasy // Mode hors connexion", installApp: "Installer VFantasy", installDescription: "Accès rapide et meilleure expérience",
+      cachedHome: "Accueil (cache)", offlineMode: "Protocole SpikePick // Mode hors connexion", installApp: "Installer SpikePick", installDescription: "Accès rapide et meilleure expérience",
       install: "Installer", close: "Fermer", iosInstall: "Pour installer : touchez l’icône Partager puis Ajouter à l’écran d’accueil.", supplies: "Ressources disponibles",
       claimDaily: "Réclamez 500 000 € par jour", claiming: "Réclamation...", claim: "Réclamer 500 000 €", transactionDone: "Transaction terminée", genericError: "Erreur",
       loading: "Chargement…", loadingContent: "Chargement du contenu", loadingMoreSection: "Chargement de la section Plus", loadingProfile: "Chargement du profil et des préférences…",

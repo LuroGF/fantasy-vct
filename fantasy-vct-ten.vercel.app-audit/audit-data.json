@@ -1,0 +1,289 @@
+{
+  "summary": {
+    "health_score": 35,
+    "business_type": "Gaming / Esports Fantasy App (Fantasy VCT Valorant – Acceso Anticipado)",
+    "audit_date": "2026-12-16",
+    "domain": "fantasy-vct-ten.vercel.app",
+    "tech_stack": "Next.js 16.1.6, React 19, Supabase, Vercel, Tailwind CSS 4, Turbopack",
+    "top_findings": [
+      "Sin sitemap.xml — devuelve HTTP 404",
+      "Sin etiquetas Open Graph ni Twitter Card en ninguna página",
+      "Páginas legales publicadas con placeholders sin rellenar",
+      "Contenido público de solo 112 caracteres (todo el valor está tras login)",
+      "Sin datos estructurados / Schema.org en ninguna página"
+    ],
+    "quick_wins": [
+      "Crear app/sitemap.ts con páginas públicas (< 30 min)",
+      "Añadir Open Graph metadata en layout.tsx (< 1 hora)",
+      "Completar placeholders en páginas legales (< 2 horas)",
+      "Crear imagen og:image 1200×630px (< 2 horas con Figma/Canva)",
+      "Mejorar el título de la homepage con keywords (< 15 min)"
+    ]
+  },
+  "categories": [
+    {
+      "name": "SEO Técnico",
+      "score": 45,
+      "weight": 0.22,
+      "what_works": [
+        "HTTPS + HSTS configurado",
+        "X-Frame-Options, X-Content-Type-Options presentes",
+        "robots.txt correcto y accesible",
+        "TTFB de 0.33s (excelente)",
+        "Fuentes optimizadas con next/font",
+        "Configuración PWA completa (manifest, service worker)"
+      ],
+      "findings": [
+        {
+          "title": "Sin sitemap.xml",
+          "severity": "Critical",
+          "description": "/sitemap.xml devuelve HTTP 404. No existe app/sitemap.ts. robots.txt no referencia ningún sitemap.",
+          "recommendation": "Crear app/sitemap.ts con las 5 páginas públicas y añadir sitemap: a robots.ts"
+        },
+        {
+          "title": "Cache-Control: no-cache en páginas públicas",
+          "severity": "High",
+          "description": "Todas las páginas devuelven Cache-Control: private, no-cache, no-store. X-Vercel-Cache: MISS en cada request.",
+          "recommendation": "Usar ISR (export const revalidate = 3600) en páginas públicas estáticas"
+        },
+        {
+          "title": "Faltan cabeceras CSP, Permissions-Policy, Referrer-Policy",
+          "severity": "Medium",
+          "description": "Presentes: HSTS, X-Frame-Options, nosniff. Ausentes: CSP, Permissions-Policy, Referrer-Policy.",
+          "recommendation": "Añadir cabeceras en next.config.ts mediante la función headers()"
+        },
+        {
+          "title": "Directiva Host no estándar en robots.txt",
+          "severity": "Low",
+          "description": "Host: https://fantasy-vct-ten.vercel.app es una directiva no estándar ignorada por los crawlers modernos.",
+          "recommendation": "Eliminar host: siteUrl de robots.ts"
+        }
+      ]
+    },
+    {
+      "name": "Calidad de Contenido",
+      "score": 30,
+      "weight": 0.23,
+      "what_works": [
+        "Meta description en 3 idiomas (ES/EN/FR)",
+        "Selector de idioma funcional",
+        "Páginas legales con estructura completa",
+        "Sin cookies de seguimiento (buena práctica)"
+      ],
+      "findings": [
+        {
+          "title": "Páginas legales con placeholders sin rellenar",
+          "severity": "Critical",
+          "description": "aviso-legal, privacidad y terminos tienen [NOMBRE PENDIENTE], [CORREO PENDIENTE], [NOMBRE DE LA APLICACIÓN] en páginas indexables.",
+          "recommendation": "Completar INMEDIATAMENTE todos los datos de contacto, nombre del titular y nombre de la app antes del lanzamiento público"
+        },
+        {
+          "title": "Contenido público de 112 caracteres",
+          "severity": "High",
+          "description": "La homepage tiene solo 112 chars de texto visible. Todo el contenido de valor está detrás de autenticación.",
+          "recommendation": "Añadir sección de landing pública: descripción del producto (200-500 palabras), capturas de pantalla, FAQ, cómo funciona"
+        },
+        {
+          "title": "Sin señales E-E-A-T",
+          "severity": "Medium",
+          "description": "No hay páginas de 'Sobre nosotros', información del equipo, blog ni testimonios.",
+          "recommendation": "Añadir sección 'Sobre VFantasy' en la landing y en /more"
+        }
+      ]
+    },
+    {
+      "name": "SEO On-Page",
+      "score": 35,
+      "weight": 0.20,
+      "what_works": [
+        "html lang='es' correcto",
+        "Meta viewport configurada",
+        "H1 presente en todas las páginas",
+        "Template de título %s | VFantasy funcional",
+        "id='main-content' para accesibilidad"
+      ],
+      "findings": [
+        {
+          "title": "Sin etiquetas Open Graph en ninguna página",
+          "severity": "Critical",
+          "description": "og:title, og:description, og:image, og:url, og:type, og:site_name totalmente ausentes.",
+          "recommendation": "Añadir openGraph: { ... } y twitter: { card: 'summary_large_image', ... } en layout.tsx"
+        },
+        {
+          "title": "Sin imagen og:image",
+          "severity": "Critical",
+          "description": "No existe ningún /og-image.png en /public/. Los shares en Discord/Twitter/WhatsApp no muestran ningún preview.",
+          "recommendation": "Crear imagen OG 1200×630px con branding de VFantasy"
+        },
+        {
+          "title": "Sin canonical tags",
+          "severity": "High",
+          "description": "Ninguna página incluye <link rel='canonical'>.",
+          "recommendation": "Añadir alternates: { canonical: '/' } en metadata de cada página"
+        },
+        {
+          "title": "Sin hreflang a pesar de 3 idiomas",
+          "severity": "High",
+          "description": "El sitio tiene ES/EN/FR pero sin hreflang Google no detecta las versiones de idioma.",
+          "recommendation": "Añadir alternates: { languages: { 'es': '...', 'en': '...', 'fr': '...' } }"
+        },
+        {
+          "title": "Título homepage genérico 'VFantasy'",
+          "severity": "Medium",
+          "description": "Solo 8 caracteres, sin keywords de búsqueda. No posiciona para ningún término.",
+          "recommendation": "Cambiar a 'Fantasy Valorant VCT – Ligas Privadas en Español | VFantasy'"
+        }
+      ]
+    },
+    {
+      "name": "Schema / Datos Estructurados",
+      "score": 10,
+      "weight": 0.10,
+      "what_works": [
+        "manifest.json con categories: ['sports', 'games']"
+      ],
+      "findings": [
+        {
+          "title": "Cero JSON-LD en todo el sitio",
+          "severity": "Critical",
+          "description": "0 bloques de datos estructurados detectados. Sin posibilidad de Rich Results.",
+          "recommendation": "Implementar WebSite, Organization y SoftwareApplication schema en la homepage"
+        }
+      ]
+    },
+    {
+      "name": "Rendimiento (CWV estimados)",
+      "score": 55,
+      "weight": 0.10,
+      "what_works": [
+        "TTFB: 0.33s (excelente)",
+        "Fuentes optimizadas con next/font",
+        "Video con preload='metadata' y poster WebP",
+        "Scripts con async"
+      ],
+      "findings": [
+        {
+          "title": "Video hero puede impactar LCP negativamente",
+          "severity": "High",
+          "description": "Video MP4 de fondo en hero desktop. Aunque tiene media query, puede retrasar el LCP en escritorio.",
+          "recommendation": "Verificar LCP con Lighthouse. Si es >2.5s, considerar reemplazar por imagen estática."
+        },
+        {
+          "title": "Sin caché CDN en páginas públicas",
+          "severity": "High",
+          "description": "Cache-Control: no-cache impide que Vercel Edge cachee las páginas.",
+          "recommendation": "Usar export const revalidate = 3600 en páginas públicas"
+        },
+        {
+          "title": "Chart.js y Recharts ambas en bundle",
+          "severity": "Medium",
+          "description": "Dos librerías de gráficas distintas aumentan innecesariamente el bundle.",
+          "recommendation": "Elegir una sola y eliminar la otra"
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 20,
+      "weight": 0.10,
+      "what_works": [
+        "robots.txt permite acceso a páginas públicas a todos los crawlers"
+      ],
+      "findings": [
+        {
+          "title": "Sin /llms.txt",
+          "severity": "High",
+          "description": "No existe archivo llms.txt para agentes de IA.",
+          "recommendation": "Crear /public/llms.txt con descripción del sitio para LLMs"
+        },
+        {
+          "title": "Contenido citeable prácticamente nulo",
+          "severity": "High",
+          "description": "Sin artículos, guías ni texto público extenso que los LLMs puedan indexar y citar.",
+          "recommendation": "Publicar al menos una página de contenido sobre cómo funciona el VCT Fantasy"
+        }
+      ]
+    },
+    {
+      "name": "Imágenes",
+      "score": 55,
+      "weight": 0.05,
+      "what_works": [
+        "Poster video en WebP",
+        "Iconos PWA en resoluciones múltiples",
+        "Video aria-hidden='true'"
+      ],
+      "findings": [
+        {
+          "title": "Sin og:image",
+          "severity": "Critical",
+          "description": "No existe imagen para Open Graph. Los shares no muestran preview visual.",
+          "recommendation": "Crear /public/og-image.png (1200×630px)"
+        },
+        {
+          "title": "Imágenes de jugadores/equipos en PNG",
+          "severity": "Medium",
+          "description": "70+ imágenes PNG que podrían ser WebP para menor peso.",
+          "recommendation": "Convertir a WebP o usar next/image para conversión automática"
+        }
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Fase 1: Correcciones Críticas",
+        "timeframe": "Esta semana (Días 1-3)",
+        "items": [
+          "Completar todos los placeholders en páginas legales (aviso-legal, privacidad, terminos)",
+          "Añadir Open Graph metadata en layout.tsx (og:title, og:description, og:image, og:url, og:type, twitter:card)",
+          "Crear og-image.png (1200×630) con branding de VFantasy",
+          "Crear app/sitemap.ts con las 5 páginas públicas",
+          "Añadir sitemap reference al robots.ts",
+          "Mejorar el título de la homepage con keywords en app/page.tsx"
+        ]
+      },
+      {
+        "name": "Fase 2: Mejoras de Alto Impacto",
+        "timeframe": "Semana 2",
+        "items": [
+          "Añadir canonical tags (alternates) en todas las páginas",
+          "Añadir hreflang tags para ES/EN/FR",
+          "Implementar schema WebSite + Organization + SoftwareApplication en la homepage",
+          "Configurar caché ISR en páginas públicas (export const revalidate = 3600)",
+          "Eliminar directiva Host de robots.ts",
+          "Añadir Content-Security-Policy, Referrer-Policy, Permissions-Policy en next.config.ts"
+        ]
+      },
+      {
+        "name": "Fase 3: Contenido y Autoridad",
+        "timeframe": "Semanas 3-4",
+        "items": [
+          "Crear landing page pública extendida con descripción del producto (500+ palabras)",
+          "Añadir sección 'Cómo funciona' con 3-4 pasos visuales",
+          "Añadir sección FAQ con 5-10 preguntas frecuentes sobre VCT Fantasy",
+          "Implementar FAQPage schema JSON-LD",
+          "Crear /public/llms.txt para agentes de IA",
+          "Añadir sección 'Sobre VFantasy' con información del equipo",
+          "Elegir entre Recharts y Chart.js, eliminar la otra"
+        ]
+      },
+      {
+        "name": "Fase 4: Monitorización y Mejora Continua",
+        "timeframe": "Desde el lanzamiento",
+        "items": [
+          "Configurar Google Search Console y enviar sitemap",
+          "Configurar Google Analytics 4 para seguimiento de conversiones",
+          "Configurar PageSpeed Insights alertas para CWV",
+          "Crear contenido regular sobre VCT (resultados, jugadores destacados)",
+          "Crear perfiles en redes sociales y enlazarlos desde el sitio",
+          "Capturar baseline de drift para detectar regresiones futuras"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/"
+  }
+}

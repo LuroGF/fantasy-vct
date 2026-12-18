@@ -6,6 +6,17 @@ const { createClient } = require("@supabase/supabase-js");
 require("dotenv").config({ path: path.join(process.cwd(), ".env.local") });
 
 const apply = process.argv.includes("--apply");
+const playersOnly = process.argv.includes("--players-only");
+const playerVlrIdsArgument = process.argv.find((argument) =>
+  argument.startsWith("--player-vlr-ids="),
+);
+const playerVlrIds = playerVlrIdsArgument
+  ? playerVlrIdsArgument
+      .slice("--player-vlr-ids=".length)
+      .split(",")
+      .map((value) => value.trim())
+      .filter((value) => /^\d+$/.test(value))
+  : [];
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
@@ -106,7 +117,7 @@ async function downloadStored(bucket, filename) {
 
 async function fetchVlrPrimaryImage(kind, id) {
   const response = await fetch(`https://www.vlr.gg/${kind}/${id}`, {
-    headers: { "user-agent": "Mozilla/5.0 VFantasy media migration" },
+    headers: { "user-agent": "Mozilla/5.0 SpikePick media migration" },
   });
   if (!response.ok) throw new Error(`VLR ${kind}/${id} returned ${response.status}`);
   const $ = cheerio.load(await response.text());
@@ -117,7 +128,7 @@ async function fetchVlrPrimaryImage(kind, id) {
   if (!src) throw new Error(`No primary image found at VLR ${kind}/${id}`);
   const imageUrl = src.startsWith("//") ? `https:${src}` : src;
   const imageResponse = await fetch(imageUrl, {
-    headers: { "user-agent": "Mozilla/5.0 VFantasy media migration" },
+    headers: { "user-agent": "Mozilla/5.0 SpikePick media migration" },
   });
   if (!imageResponse.ok) throw new Error(`${imageUrl} returned ${imageResponse.status}`);
   return Buffer.from(await imageResponse.arrayBuffer());
@@ -148,10 +159,13 @@ async function upload(bucket, filename, buffer) {
 }
 
 async function repairPlayers(report) {
-  const { data: players, error } = await supabase
+  let query = supabase
     .from("pro_players")
     .select("id,nickname,vlr_id,photo_url")
     .order("nickname");
+  if (playerVlrIds.length > 0) query = query.in("vlr_id", playerVlrIds);
+
+  const { data: players, error } = await query;
   if (error) throw error;
 
   const files = await listFiles("players");
@@ -264,7 +278,7 @@ async function main() {
   };
 
   await repairPlayers(report);
-  await repairTeams(report);
+  if (!playersOnly) await repairTeams(report);
   console.log(JSON.stringify(report, null, 2));
 }
 

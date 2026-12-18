@@ -1,7 +1,13 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { defaultLocale, isLocale, localeCookieName, type Locale } from "@/lib/i18n/config";
+import {
+  defaultLocale,
+  isLocale,
+  legacyLocaleCookieName,
+  localeCookieName,
+  type Locale,
+} from "@/lib/i18n/config";
 import { translateMessage, type MessageKey } from "@/lib/i18n/messages";
 
 type Variables = Record<string, string | number>;
@@ -18,7 +24,10 @@ function readStoredLocale() {
   const cookie = document.cookie
     .split("; ")
     .find((item) => item.startsWith(`${localeCookieName}=`))
-    ?.split("=")[1];
+    ?.split("=")[1] ?? document.cookie
+      .split("; ")
+      .find((item) => item.startsWith(`${legacyLocaleCookieName}=`))
+      ?.split("=")[1];
   return isLocale(cookie) ? cookie : defaultLocale;
 }
 

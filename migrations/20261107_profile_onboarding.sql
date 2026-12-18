@@ -1,4 +1,4 @@
--- Persistent onboarding for new VFantasy coaches.
+-- Persistent onboarding for new SpikePick coaches.
 -- Existing profiles are considered onboarded so they are not interrupted after deployment.
 -- They can still replay the guide from the dashboard at any time.
 
