@@ -81,8 +81,8 @@
   --color-role-controlador: var(--controlador);
   --color-role-centinela: var(--centinela);
 
-  --font-valorant: "Oswald", sans-serif;
-  --font-sans: "Inter", sans-serif;
+  --font-valorant: var(--font-oswald), sans-serif;
+  --font-sans: var(--font-oswald), sans-serif;
 
   --shadow-premium:
     0 18px 50px -20px rgba(0, 0, 0, 0.85);

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Oswald } from "next/font/google";
+import { Oswald } from "next/font/google";
 import "@/app/globals.css";
 import LayoutShell from "@/components/LayoutShell";
 import PWAInstaller from "@/components/PWAInstaller";
@@ -7,11 +7,6 @@ import PushManager from "@/components/PushManager";
 import { Toaster } from "sileo";
 import { LocaleProvider } from "@/components/LocaleProvider";
 import { getServerLocale } from "@/lib/i18n/server";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
 
 const oswald = Oswald({
   variable: "--font-oswald",
@@ -80,7 +75,7 @@ export default async function RootLayout({
   const locale = await getServerLocale();
 
   return (
-    <html lang={locale} className={`${inter.variable} ${oswald.variable}`}>
+    <html lang={locale} className={oswald.variable}>
       <body className="antialiased h-dvh w-full overflow-hidden bg-v-navy text-v-white">
         <LocaleProvider initialLocale={locale}>
           <PWAInstaller />
