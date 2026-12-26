@@ -26,11 +26,31 @@ export async function generateMetadata(): Promise<Metadata> {
     en: "Build your squad with VCT players, compete in private leagues and prove you are the best Valorant coach.",
     fr: "Créez votre effectif avec des joueurs du VCT, participez à des ligues privées et prouvez que vous êtes le meilleur entraîneur de Valorant.",
   };
+  const titles = {
+    es: "SpikePick – Fantasy Valorant VCT | Ligas privadas",
+    en: "SpikePick – VCT Valorant Fantasy | Private leagues",
+    fr: "SpikePick – Fantasy Valorant VCT | Ligues privées",
+  };
 
   return {
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://fantasy-vct-ten.vercel.app"),
-    title: { default: "SpikePick", template: "%s | SpikePick" },
+    title: { default: titles[locale], template: "%s | SpikePick" },
     description: descriptions[locale],
+    alternates: { canonical: "/" },
+    openGraph: {
+      type: "website",
+      locale,
+      siteName: "SpikePick",
+      title: titles[locale],
+      description: descriptions[locale],
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "SpikePick // VCT 2027" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: titles[locale],
+      description: descriptions[locale],
+      images: ["/opengraph-image"],
+    },
     manifest: "/manifest.json",
     appleWebApp: { capable: true, statusBarStyle: "black-translucent", title: "SpikePick" },
     icons: {

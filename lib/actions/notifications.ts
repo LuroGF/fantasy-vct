@@ -225,7 +225,7 @@ export async function sendTestNotification() {
   const result = await createNotification({
     profile_id: session.user.id,
     title: "Notificaciones activadas",
-    message: "La campana y las notificaciones push de VCT Fantasy funcionan correctamente.",
+    message: "La campana y las notificaciones push de SpikePick funcionan correctamente.",
     type: "push_test",
     category: "system",
     action_url: "/more/notifications",

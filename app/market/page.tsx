@@ -47,7 +47,7 @@ export default async function MarketPage({
           <div>
             <h1 className="text-4xl leading-none italic uppercase">{t("market.title")}</h1>
             <p className="text-[10px] uppercase tracking-[0.2em] font-black text-v-red">
-              Fantasy VCT 2027
+              SpikePick // VCT 2027
             </p>
           </div>
         </div>

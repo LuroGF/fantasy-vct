@@ -142,7 +142,7 @@ export default async function DashboardPage({
         <header className="flex items-start justify-between gap-4">
           <div className="min-w-0 space-y-2">
             <p className="text-[10px] font-black uppercase tracking-[0.3em] text-v-red">
-              VCT Fantasy 2027
+              SpikePick // VCT 2027
             </p>
             <h1 className="text-4xl leading-none sm:text-5xl">{t("dashboard.hello", { name: username })}</h1>
             <p className="text-sm text-v-white/50">

@@ -48,7 +48,7 @@ export async function sendFriendRequest(targetId: string) {
   await createNotification({
     profile_id: targetId,
     title: "Nueva solicitud de amistad",
-    message: `${senderProfile?.username || "Alguien"} quiere ser tu amigo en Fantasy VCT.`,
+    message: `${senderProfile?.username || "Alguien"} quiere ser tu amigo en SpikePick.`,
     type: "friend_request",
     category: "social",
     action_url: `/more/profile/${senderId}`,

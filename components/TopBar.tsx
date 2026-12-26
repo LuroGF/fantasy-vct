@@ -143,8 +143,8 @@ export default function TopBar() {
             
             <div className="flex items-center gap-4 relative z-10">
                  <div className="flex flex-col">
-                    <span className="hidden text-[11px] font-black italic text-v-red leading-none tracking-wider sm:inline sm:text-xs">VCT Fantasy 2027</span>
-                    <span className="text-[10px] font-black italic text-v-red leading-none tracking-wider sm:hidden">VCT 27</span>
+                    <span className="hidden text-[11px] font-black italic text-v-red leading-none tracking-wider sm:inline sm:text-xs">SpikePick // VCT 2027</span>
+                    <span className="text-[10px] font-black italic text-v-red leading-none tracking-wider sm:hidden">SpikePick</span>
                     <div className="mt-1 hidden items-center gap-2 sm:flex">
                         <div className="w-1 h-1 bg-green-500 rounded-full animate-pulse shadow-[0_0_5px_rgba(34,197,94,0.8)]" />
                         <span className="text-[7px] font-black uppercase text-green-500/60 tracking-[0.3em] font-sans">{t("header.activeSession")}</span>

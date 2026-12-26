@@ -28,6 +28,6 @@ export default function robots(): MetadataRoute.Robots {
         "/team",
       ],
     },
-    host: siteUrl,
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

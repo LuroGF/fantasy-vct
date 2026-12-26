@@ -32,7 +32,7 @@ export function ActivityView({
         <div>
           <div className="mb-2 flex items-center gap-2 text-v-red">
             <Activity className="h-4 w-4" />
-            <span className="text-[9px] font-black uppercase tracking-[0.25em]">VCT Fantasy 2027</span>
+            <span className="text-[9px] font-black uppercase tracking-[0.25em]">SpikePick // VCT 2027</span>
           </div>
           <h1 className="text-4xl leading-none sm:text-5xl">{t("activity.title")}</h1>
           <p className="mt-2 text-xs text-v-white/40 sm:text-sm">{t("activity.subtitle")}</p>

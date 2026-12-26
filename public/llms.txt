@@ -1,0 +1,25 @@
+# SpikePick
+
+> Fantasy league gratuita para el Valorant Champions Tour (VCT).
+
+## Qué es SpikePick
+
+SpikePick es una aplicación web de fantasy esports. Los entrenadores crean plantillas con jugadores del VCT, compiten en ligas privadas y acumulan puntos según el rendimiento real de cada jugador.
+
+## Funciones principales
+
+- Ligas privadas entre entrenadores.
+- Mercado diario, pujas, ofertas y cláusulas.
+- Alineaciones de cinco titulares y suplentes.
+- Puntuación basada en estadísticas de partidas del VCT.
+- Notificaciones dentro de la aplicación y push opcionales.
+
+## Páginas públicas
+
+- / — Portada, acceso y registro.
+- /aviso-legal — Aviso legal.
+- /privacidad — Política de privacidad.
+- /terminos — Términos de uso.
+- /cookies — Política de cookies.
+
+SpikePick no está respaldada por Riot Games.

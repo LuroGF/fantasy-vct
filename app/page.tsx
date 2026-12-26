@@ -1,9 +1,39 @@
 import { PublicLanguageSelector } from "@/components/PublicLanguageSelector";
 import { LandingContent } from "@/components/LandingContent";
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
+  "https://fantasy-vct-ten.vercel.app";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "SpikePick",
+      url: siteUrl,
+      inLanguage: ["es", "en", "fr"],
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "SpikePick",
+      applicationCategory: "GameApplication",
+      operatingSystem: "Web",
+      url: siteUrl,
+      description: "Fantasy league gratuita para el Valorant Champions Tour (VCT).",
+      inLanguage: ["es", "en", "fr"],
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <div className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-v-navy">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
       <PublicLanguageSelector />
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0 overflow-hidden">
