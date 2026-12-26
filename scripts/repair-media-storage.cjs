@@ -121,10 +121,15 @@ async function fetchVlrPrimaryImage(kind, id) {
   });
   if (!response.ok) throw new Error(`VLR ${kind}/${id} returned ${response.status}`);
   const $ = cheerio.load(await response.text());
-  const src = $("img")
-    .map((_, element) => $(element).attr("src"))
-    .get()
-    .find((value) => value && value.includes("owcdn.net"));
+  // A player page may contain team and tournament logos before the portrait.
+  // Never substitute one of those logos when VLR has no player photo.
+  const src = kind === "player"
+    ? $(".player-header img").first().attr("src")
+    : $("img")
+        .map((_, element) => $(element).attr("src"))
+        .get()
+        .find((value) => value && value.includes("owcdn.net"));
+  if (kind === "player" && !/^\/\/owcdn\.net\/img\//.test(src || "")) throw new Error(`No player portrait at VLR player/${id}`);
   if (!src) throw new Error(`No primary image found at VLR ${kind}/${id}`);
   const imageUrl = src.startsWith("//") ? `https:${src}` : src;
   const imageResponse = await fetch(imageUrl, {
@@ -169,12 +174,24 @@ async function repairPlayers(report) {
   if (error) throw error;
 
   const files = await listFiles("players");
+  const { data: reviewedAssets, error: reviewedError } = await supabase.storage
+    .from("players")
+    .list("reviewed", { limit: 1000 });
+  if (reviewedError) throw reviewedError;
+  const reviewedFiles = new Set((reviewedAssets || []).map((entry) => entry.name));
 
   for (const player of players) {
+    // Hand-reviewed portraits are versioned in a subfolder; preserve them.
+    const reviewedName = basenameFromUrl(player.photo_url, "");
+    if (reviewedFiles.has(reviewedName) &&
+        player.photo_url === publicUrl("players", `reviewed/${reviewedName}`)) {
+      continue;
+    }
     if (!player.photo_url && !player.vlr_id) continue;
     const filename = basenameFromUrl(player.photo_url, `${slug(player.nickname)}.webp`)
       .replace(/\.[^.]+$/, ".webp");
-    let resolved = files.has(filename);
+    // A same-named old asset is not proof it is the player's portrait.
+    let resolved = player.photo_url === publicUrl("players", filename) && files.has(filename);
 
     try {
       if (!resolved && playerAliases[player.nickname.toLowerCase()] && files.has(playerAliases[player.nickname.toLowerCase()])) {
@@ -202,6 +219,9 @@ async function repairPlayers(report) {
     } catch (assetError) {
       report.warnings.push(`Player ${player.nickname}: ${assetError.message}`);
     }
+
+    // A failed download must never erase an existing player photo.
+    if (!resolved) continue;
 
     const nextUrl = resolved ? publicUrl("players", filename) : null;
     if (player.photo_url !== nextUrl) {
