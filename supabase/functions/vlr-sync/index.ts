@@ -7,6 +7,7 @@ import {
   type VlrMapPlayer,
   type VlrTeamRosterPlayer,
 } from "../_shared/vlr.ts";
+import { selectMatchesForSync } from "./selection.ts";
 
 type SyncKind = "matches" | "stats";
 type SyncResult = {
@@ -86,8 +87,10 @@ async function syncMatches(
   let synced = 0;
   let skipped = 0;
   let withoutGameweek = 0;
+  const selectedMatches = selectMatchesForSync(matches, Date.now());
+  let deferred = matches.length - selectedMatches.length;
 
-  for (const match of matches) {
+  for (const [index, match] of selectedMatches.entries()) {
     try {
       const matchDetails = await getVlrMatchDetails(vlrApiUrl, match.vlrId);
       if (!matchDetails || matchDetails.teams.length < 2) {
@@ -152,6 +155,12 @@ async function syncMatches(
       const message = error instanceof Error ? error.message : String(error);
       errors.push(`${match.vlrId}: ${message}`);
       details.push({ vlrId: match.vlrId, status: "error", reason: message });
+      if (message.includes("VLR match details error 429")) {
+        // Respect the upstream limit: leave this and the remaining fixtures
+        // for the next scheduled run rather than repeatedly requesting them.
+        deferred += selectedMatches.length - index;
+        break;
+      }
     }
   }
 
@@ -165,6 +174,7 @@ async function syncMatches(
       synced,
       skipped,
       without_gameweek: withoutGameweek,
+      deferred,
       errors: errors.length,
     },
     errors,
