@@ -72,7 +72,7 @@ FROM roster_updates r WHERE p.id = r.player_id;
 INSERT INTO public.vct_season_players
   (season_year,player_id,team_id,roster_status,market_eligible,source_url,confirmed_at)
 SELECT 2027,player_id,team_id,'active',true,'https://www.vlr.gg/player/' || vlr_id,now()
-FROM roster_updates
+FROM roster_updates WHERE true
 ON CONFLICT (season_year,player_id) DO UPDATE
 SET team_id = EXCLUDED.team_id, roster_status = EXCLUDED.roster_status,
     market_eligible = EXCLUDED.market_eligible, source_url = EXCLUDED.source_url,
