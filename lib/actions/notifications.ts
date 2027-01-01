@@ -6,6 +6,7 @@ import { getSession } from "./auth";
 import { createNotification } from "@/lib/notifications/create";
 import { supabaseAdmin } from "@/utils/supabase/admin";
 import { dispatchPendingPushNotifications } from "@/lib/notifications/push";
+import { activeNotificationFilter } from "@/lib/notifications/expiration";
 
 const DEFAULT_PREFERENCES = {
   push_enabled: false,
@@ -28,6 +29,7 @@ export async function getUserNotifications() {
     .from("notifications")
     .select("*")
     .eq("profile_id", session.user.id)
+    .or(activeNotificationFilter())
     .order("created_at", { ascending: false })
     .limit(30);
 
@@ -171,7 +173,8 @@ export async function getUnreadCount() {
     .from("notifications")
     .select("*", { count: "exact", head: true })
     .eq("profile_id", session.user.id)
-    .eq("is_read", false);
+    .eq("is_read", false)
+    .or(activeNotificationFilter());
 
   if (error) return 0;
   return count || 0;

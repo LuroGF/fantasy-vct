@@ -1,5 +1,6 @@
 import webpush from "web-push";
 import { supabaseAdmin } from "@/utils/supabase/admin";
+import { activeNotificationFilter } from "@/lib/notifications/expiration";
 
 export type NotificationCategory =
   | "market"
@@ -118,6 +119,7 @@ export async function dispatchPendingPushNotifications(
     .from("notifications")
     .select("id, profile_id, title, message, category, action_url, type")
     .is("push_processed_at", null)
+    .or(activeNotificationFilter())
     .order("created_at", { ascending: true })
     .limit(limit);
 
